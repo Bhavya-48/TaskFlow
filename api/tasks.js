@@ -2,9 +2,20 @@
 export default async function handler(req, res) {
   const API_URL = "https://api.mockapi.com/tasks";
   const API_KEY = process.env.MOCKAPI_API_KEY;
+  // get the taskId form the request url to identify a specific task for update or delete operations
+  const taskId = req.query.id;
+
+    // Determine the appropriate URL based on the request method and taskId
+    let url;
+
+    if (taskId) {
+    url = API_URL + "/" + taskId;
+    } else {
+     url = API_URL;
+    }
 
   try {
-    const response = await fetch(API_URL, {
+    const response = await fetch(url, {
       method: req.method,
       headers: {
         "Content-Type": "application/json",

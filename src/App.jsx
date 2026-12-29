@@ -48,26 +48,67 @@ function App() {
   }
 }
 
-  function deleteTask(id) {
-  setTasks((prevTasks) => {
-    return prevTasks.filter((task) => task.id !== id)
-  })
-}
-  function updateTaskStatus(id) {
-  setTasks((prevTasks) => {
-    return prevTasks.map((task) => {
-      if (task.id === id) {
-        return {
-          ...task,
-          status: task.status === "Pending" ? "Completed" : "Pending"
-        }
-      }
-
-      return task
+ // deleting a task
+ async function deleteTask(id) {
+  try {
+    const response = await fetch(`/api/tasks?id=${id}`, {
+      method: 'DELETE'
     })
-  })
+
+    if (!response.ok) {
+      throw new Error("Failed to delete task")
+    }
+
+    setTasks((prevTasks) => {
+      return prevTasks.filter((task) => task.id !== id)
+    })
+
+  } catch (error) {
+    console.log("Error deleting task:", error)
+  }
 }
 
+ // updating task status
+async function updateTaskStatus(id) {
+  const task = tasks.find((task) => task.id === id)
+
+  const newStatus = task.status === "Pending"
+    ? "Completed"
+    : "Pending"
+
+  try {
+    const response = await fetch(`/api/tasks?id=${id}`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        status: newStatus
+      })
+    })
+
+    if (!response.ok) {
+      throw new Error("Failed to update task status")
+    }
+
+    setTasks((prevTasks) => {
+      return prevTasks.map((task) => {
+        if (task.id === id) {
+          return {
+            ...task,
+            status: newStatus
+          }
+        }
+
+        return task
+      })
+    })
+
+  } catch (error) {
+    console.log("Error updating task status:", error)
+  }
+}
+       
   return (
     <div className="min-h-screen bg-gray-100">
       <Navbar />
