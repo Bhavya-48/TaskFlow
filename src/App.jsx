@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 
 function App() {
   const [tasks, setTasks] = useState([])
-
+  // Fetch tasks from the API when the component mounts
   useEffect(() => {
   async function fetchTasks() {
     try {
@@ -24,10 +24,30 @@ function App() {
 
   fetchTasks()
 }, [])
+// adding new task
+ async function addTask(newTask) {
+  try {
+    const response = await fetch('/api/tasks', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(newTask)
+    })
 
-  function addTask(newTask) {
-  setTasks([...tasks, newTask])
+    if (!response.ok) {
+      throw new Error("Failed to add task")
+    }
+
+    const result = await response.json()
+
+    setTasks((prevTasks) => [...prevTasks, result.data])
+
+  } catch (error) {
+    console.log("Error adding task:", error)
+  }
 }
+
   function deleteTask(id) {
   setTasks((prevTasks) => {
     return prevTasks.filter((task) => task.id !== id)
