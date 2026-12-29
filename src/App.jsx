@@ -1,28 +1,29 @@
 import Navbar from './components/Navbar'
 import Dashboard from './components/Dashboard'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 function App() {
-  const [tasks, setTasks] = useState([
-    {
-      id: 1,
-      title: "Study React",
-      priority: "High",
-      status: "Pending"
-    },
-    {
-      id: 2,
-      title: "Practise Tailwind CSS",
-      priority: "Medium",
-      status: "Pending"
-    },
-    {
-      id: 3,
-      title: "Complete TaskFlow",
-      priority: "Low",
-      status: "Completed"
-    }
-  ])
+  const [tasks, setTasks] = useState([])
+
+  useEffect(() => {
+  async function fetchTasks() {
+    try {
+  const response = await fetch('/api/tasks')
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch tasks")
+  }
+
+  const result = await response.json()
+  setTasks(result.data)
+
+} catch (error) {
+  console.log("Error fetching tasks:", error)
+}
+  }
+
+  fetchTasks()
+}, [])
 
   function addTask(newTask) {
   setTasks([...tasks, newTask])
