@@ -1,16 +1,108 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# TaskFlow – Task Manager
 
-Currently, two official plugins are available:
+A simple and clean task management application built using React and Tailwind CSS. TaskFlow allows users to create, view, update, and delete tasks with different priority levels.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Add Tasks:** Create new tasks with a title and priority.
+- **View Tasks:** Display all tasks fetched from the API.
+- **Update Tasks:** Mark tasks as Completed or Pending.
+- **Delete Tasks:** Remove tasks from the task list.
+- **Priority Levels:** Organize tasks into Low, Medium, and High priority.
+- **Persistent Storage:** Tasks are stored using MockAPI, so changes remain after refreshing the page.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+| Technology | Purpose |
+|---|---|
+| React | Frontend development |
+| JavaScript | Application logic |
+| Tailwind CSS | Styling |
+| Vite | Development and build tool |
+| MockAPI | REST API and data storage |
+| Vercel | Deployment and serverless backend |
+| Git & GitHub | Version control |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## API Integration
+
+TaskFlow uses MockAPI to perform CRUD operations:
+
+- **GET** – Fetch existing tasks.
+- **POST** – Add new tasks.
+- **PATCH** – Update task status.
+- **DELETE** – Delete tasks.
+
+A Vercel serverless function acts as a backend between the React frontend and MockAPI, keeping the API key private.
+
+## Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Bhavya-48/TaskFlow.git
+```
+
+### 2. Navigate to the project folder
+
+```bash
+cd TaskFlow
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure environment variables
+
+Create a `.env.local` file in the project root:
+
+```env
+MOCKAPI_API_KEY=your_api_key_here
+```
+
+Do not upload your API key to GitHub.
+
+For deployment, add the same environment variable in your Vercel project settings.
+
+### 5. Start the development server
+
+```bash
+npm run dev
+```
+
+Open the local URL provided by Vite in your browser.
+
+## Project Structure
+
+```text
+TaskFlow/
+├── api/
+│   └── tasks.js
+├── src/
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   ├── Dashboard.jsx
+│   │   ├── TaskList.jsx
+│   │   ├── TaskCard.jsx
+│   │   ├── TaskSummary.jsx
+│   │   └── AddTaskForm.jsx
+│   ├── App.jsx
+│   └── main.jsx
+├── public/
+├── index.html
+├── package.json
+└── vite.config.js
+```
+
+## Deployment
+
+The application is deployed using **Vercel**, with GitHub integration for automatic deployments whenever changes are pushed to the repository.
+
+## Author
+
+**Bhavya**
+
+Built as a project for the GDG DCS Web Development Cluster.
